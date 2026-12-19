@@ -1,0 +1,26 @@
+{
+  "url": "http://127.0.0.1:4630/pole/?v=3",
+  "seconds": 8.236600000000001,
+  "frames": 74,
+  "callbacksPerSecond": 8.862880314692955,
+  "completedFencesPerSecond": 8.255833717796177,
+  "skipped": 0,
+  "bad": 0,
+  "stillQueued": 6,
+  "intervalMS": {
+    "count": 73,
+    "median": 100,
+    "p95": 244.6,
+    "p99": 350.2,
+    "max": 350.2
+  },
+  "fenceDetectedAfterMs": {
+    "count": 68,
+    "median": 644.6,
+    "p95": 917.3,
+    "p99": 1067.2,
+    "max": 1067.2
+  },
+  "timerAvailable": true,
+  "progress": "0.99983"
+}

@@ -1,79 +1,128 @@
 <!doctype html>
 <html lang="ru">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#596376" />
-    <meta name="description" content="17:83 — снежный перевал, на котором минута длится 83 секунды." />
-    <title>17:83 — Белая мгла</title>
-    <link rel="icon" type="image/svg+xml" href="/mark.svg" />
-    <link rel="stylesheet" href="/src/entry.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#e9e9e7" />
+    <title>Поле — магнитная жидкость</title>
+    <style>
+      html {
+        background: #121212;
+      }
+      html:not(.ready) {
+        overflow: hidden;
+        overscroll-behavior: none;
+      }
+      body {
+        margin: 0;
+      }
+      #load {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        z-index: 5;
+        background: #121212;
+        color: #efefee;
+        touch-action: manipulation;
+        transition: opacity 0.46s cubic-bezier(0.45, 0, 0.25, 1);
+      }
+      #load[hidden],
+      #load [hidden] {
+        display: none;
+      }
+      #load h1 {
+        margin: 0;
+      }
+      #load svg {
+        width: clamp(196px, min(29vw, 46vh), 460px);
+        height: auto;
+        display: block;
+        margin: auto;
+        overflow: visible;
+      }
+      #load progress {
+        width: 76px;
+        height: 1px;
+        display: block;
+        appearance: none;
+        border: 0;
+        margin: 0 auto;
+        background: #444;
+        accent-color: #e4e4e4;
+      }
+      progress::-webkit-progress-bar {
+        background: #444;
+      }
+      progress::-webkit-progress-value {
+        background: #e4e4e4;
+      }
+      #load > div {
+        text-align: center;
+      }
+      #load .line {
+        height: 44px;
+        margin: clamp(26px, 5vh, 58px) 0 0;
+        display: grid;
+        place-content: center;
+      }
+      #status {
+        font:
+          14px/1.5 Onest,
+          sans-serif;
+        max-width: 36ch;
+        display: block;
+        margin: auto;
+      }
+      #enter {
+        padding: 10px 24px;
+        color: #ccc;
+        background: none;
+        border: 0;
+        font:
+          420 14px/1.3 Onest,
+          sans-serif;
+        cursor: pointer;
+      }
+      #load.leaving {
+        opacity: 0;
+        pointer-events: none;
+      }
+    </style>
+    <link rel="icon" href="./pole.svg" />
   </head>
   <body>
-    <div id="entry">
-      <img src="/entry/mark.svg" alt="" width="58" height="51" />
-      <div id="entry-loading" role="status" aria-label="Загрузка"></div>
-      <button id="entry-start" type="button" hidden>Нажмите, чтобы продолжить</button>
+    <div id="load">
+      <div>
+        <h1 aria-label="Поле">
+          <svg viewBox="0 0 490 100" fill="currentColor" aria-hidden="true">
+            <path d="M0 98V2H82V98H75V6H7V98Z" />
+            <path
+              fill-rule="evenodd"
+              d="M188 0a50 50 0 1 1 0 100a50 50 0 1 1 0-100Zm0 4c-25 0-43 19-43 46s18 46 43 46 43-19 43-46-18-46-43-46Z"
+            />
+            <path d="M278 94c20-5 25-35 33-92h50v96h-7V6h-39c-7 55-12 89-37 93Z" />
+            <path d="M420 2h69v4h-62v40h51v4h-51v44h63v4h-70Z" />
+          </svg>
+        </h1>
+        <div class="line">
+          <progress value="1" max="4" aria-label="Подготовка поля"></progress>
+          <button type="button" id="enter" hidden>Нажмите, чтобы продолжить</button>
+        </div>
+        <span id="status" role="status"></span>
+        <noscript>Включите JavaScript для просмотра «Поля».</noscript>
+      </div>
     </div>
-    <noscript><style>#entry{display:none}</style></noscript>
-    <main>
+    <main inert aria-label="Поле">
       <canvas
         id="scene"
         tabindex="0"
-        aria-label="Снежный перевал. Удерживайте пробел или нажмите и удерживайте, чтобы остановить время."
+        aria-label="Магнит над феррожидкостью. Ведите его мышью или стрелками влево и вправо. Для притяжения удерживайте пробел."
       ></canvas>
-      <canvas id="labels" aria-hidden="true"></canvas>
-      <header>
-        <h1>
-          <button id="home" aria-label="17:83 — вернуться к началу">
-            <img src="/mark.svg" alt="" width="50" height="50" />
-          </button>
-        </h1>
-        <div class="tools">
-          <button id="sound" aria-pressed="true">
-            <span class="bars" aria-hidden="true"></span><span id="state">Звук вкл</span>
-          </button>
-          <button id="about" aria-haspopup="dialog">Инфо <span class="plus"></span></button>
-        </div>
-      </header>
-      <footer>
-        <div class="progress">
-          <button id="first" aria-label="Белая мгла" aria-current="step">01</button>
-          <div class="track">
-            <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Положение камеры" />
-          </div>
-          <button id="last" aria-label="Между ударами">02</button>
-        </div>
-        <button id="scroll">
-          <svg width="12" height="23" viewBox="0 0 12 23" fill="none" stroke="currentColor">
-            <path d="M6 0v22m-5-5 5 5 5-5" /></svg
-          ><span id="prompt">Прокрутите вниз</span>
-        </button>
-        <button id="full" aria-label="На весь экран" title="На весь экран">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M2 9V2h7m6 0h7v7m0 6v7h-7m-6 0H2v-7" />
-          </svg>
-        </button>
-      </footer>
-      <p id="notice" role="status"></p>
-      <dialog id="info" aria-labelledby="info-title">
-        <button id="close" aria-label="Закрыть"><span class="plus"></span></button>
-        <div class="folio">17:83　/　Белая мгла</div>
-        <h2 id="info-title">Время занесло снегом.</h2>
-        <p>
-          На этом перевале минута длится восемьдесят три секунды. Здесь можно остановить любую из них и
-          увидеть, как снежинки застывают в воздухе.
-        </p>
-        <p>
-          Ведите курсор вдоль обода. Зажмите кнопку мыши или пробел, чтобы остановить время. На телефоне
-          удерживайте палец.
-        </p>
-        <p>
-          Прокрутка, вертикальный жест и стрелки ↑ ↓ ведут внутрь механизма и обратно. Шкала внизу позволяет
-          задержаться в любой точке пути.
-        </p>
-      </dialog>
+      <button id="next" type="button" aria-label="Следующий ракурс">
+        <svg viewBox="0 0 22 38" aria-hidden="true"><path d="M11 1V36 M2 27 11 36 20 27" /></svg>
+      </button>
     </main>
-    <script type="module" src="/src/main.ts"></script>
+    <script type="module" src="/field/main.ts"></script>
   </body>
 </html>

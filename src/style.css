@@ -4,12 +4,12 @@
 :root {
   --margin: clamp(20px, 3.8vw, 92px);
   --top: clamp(20px, 5vh, 80px);
-  --accent: #ff5825;
+  --accent: #fff;
   --step: 0;
-  background: #626d80;
-  color: #f8fbff;
+  background: #e6e6e6;
+  color: #151515;
   font:
-    400 clamp(12px, 0.938vw, 17px)/1.25 'IBM Plex Mono',
+    400 clamp(12px, 0.938vw, 17px) / 1.25 'IBM Plex Mono',
     monospace;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -39,6 +39,13 @@ canvas {
 #labels {
   pointer-events: none;
 }
+#labels,
+header,
+footer,
+#info,
+#notice {
+  filter: grayscale(1);
+}
 button {
   color: inherit;
   background: none;
@@ -53,7 +60,7 @@ button {
   text-transform: uppercase;
   letter-spacing: 0.045em;
   gap: 12px;
-  text-shadow: 0 1px 5px #18253682;
+
   transition: opacity 0.32s;
 }
 button:hover {
@@ -61,11 +68,11 @@ button:hover {
 }
 button:focus-visible,
 canvas:focus-visible {
-  outline: 1px dashed white;
+  outline: 1px dashed currentColor;
   outline-offset: 3px;
 }
 #scene:focus-visible {
-  outline-offset: -3px;
+  outline: none;
 }
 header,
 footer {
@@ -91,10 +98,9 @@ button,
   width: clamp(42px, 4.2vw, 77px);
   height: auto;
   transition: transform 1.5s cubic-bezier(0.2, 0.82, 0.16, 1);
-  filter: drop-shadow(0 0 7px #cdddfa66);
 }
 #home:hover img {
-  transform: rotate(155deg);
+  transform: rotate(180deg);
 }
 .tools,
 .progress,
@@ -119,7 +125,7 @@ button,
   height: 22px;
 }
 #sound[aria-pressed='true'] .bars {
-  color: #fff;
+  color: inherit;
 }
 .plus {
   display: block;
@@ -159,7 +165,7 @@ button,
   width: clamp(78px, 8.3vw, 175px);
   height: 9px;
   position: relative;
-  background: repeating-linear-gradient(90deg, #ffffff8f 0 1px, transparent 1px 5px);
+  background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 5px);
 }
 .track::before {
   content: '';
@@ -168,8 +174,7 @@ button,
   left: calc(var(--step) * 100%);
   height: 17px;
   width: 2px;
-  background: #fff;
-  box-shadow: 0 0 6px #fff;
+  background: currentColor;
 }
 #scrub {
   position: absolute;
@@ -214,8 +219,8 @@ button,
   transform: scale(0.75);
 }
 dialog {
-  background: rgba(37, 49, 69, 0.65);
-  color: inherit;
+  background: #181818df;
+  color: white;
   backdrop-filter: blur(30px);
   width: min(90vw, 490px);
   padding: clamp(25px, 4vw, 48px);
@@ -223,13 +228,13 @@ dialog {
   box-shadow: 0 25px 100px #14213533;
 }
 dialog::backdrop {
-  background: #242d3b3d;
+  background: #2424243d;
   backdrop-filter: blur(6px);
 }
 dialog h2 {
   margin: 36px 0 16px;
   font:
-    470 clamp(26px, 4vw, 40px)/1.08 'Manrope Variable',
+    470 clamp(26px, 4vw, 40px) / 1.08 'Manrope Variable',
     sans-serif;
   letter-spacing: -0.05em;
 }
@@ -302,5 +307,74 @@ dialog p {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+  }
+}
+
+#entry {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 10;
+  font:
+    500 32px 'Manrope Variable',
+    sans-serif;
+  letter-spacing: -0.08em;
+  background: #e6e6e6;
+  pointer-events: none;
+  transition: opacity 0.7s;
+}
+#entry.ready {
+  opacity: 0;
+}
+#home {
+  gap: 16px;
+  letter-spacing: 0.11em;
+}
+#home span {
+  font-size: 12px;
+}
+#sound {
+  min-width: 0;
+}
+#notice {
+  color: white;
+}
+main {
+  color: rgb(calc(18 + 230 * var(--deep, 0)) calc(18 + 230 * var(--deep, 0)) calc(18 + 230 * var(--deep, 0)));
+}
+#home img {
+  filter: invert(var(--deep, 0));
+}
+.track {
+  height: 6px;
+  opacity: 0.8;
+}
+.track:before {
+  top: -5px;
+}
+@media (max-width: 680px) {
+  #home span {
+    display: none;
+  }
+  #home img {
+    width: 40px;
+  }
+  #sound {
+    font-size: 10px;
+  }
+  #prompt {
+    opacity: 1;
+    position: static;
+    font-size: 10px;
+  }
+  #scroll {
+    width: auto;
+    left: 56%;
+  }
+}
+@media (max-width: 390px) {
+  #prompt {
+    display: none;
   }
 }

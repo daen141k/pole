@@ -1,0 +1,17 @@
+{
+  "url": "http://127.0.0.1:4630/pole/?v=4",
+  "size": {
+    "width": 1440,
+    "height": 900
+  },
+  "chrome": "159.0.8154.112",
+  "errors": [],
+  "clipStart": 1.989,
+  "click": 1.3,
+  "ready": 1.306,
+  "length": 37.106,
+  "untilClose": 37.108,
+  "rawDuration": 39.44,
+  "firstLightRaw": 2.8,
+  "trim": 1.3999999999999997
+}

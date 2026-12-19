@@ -8,6 +8,7 @@ uniform float lens, wind;
 uniform sampler2D randomField;
 uniform float opening;
 uniform vec2 pointer;
+uniform vec2 moon;
 uniform vec3 focus;
 
 float noise(vec2 p) {
@@ -54,14 +55,35 @@ vec4 aperture(vec4 color,vec3 p,float coc,float seed) {
 }
 
 
-vec3 sky(vec2 uv){
-  vec2 q=uv-.5;
-  float t=travel.x;
-  vec3 clouds=texture2D(randomField,(q+vec2(-.017*t,0.))*.019).rgb;
-  clouds+=texture2D(randomField,(q+vec2(-.014*t,.015))*.052).rgb*.38;
-  vec3 c=mix(vec3(.496,.548,.633),vec3(.864,.873,.901),smoothstep(-.55,.47,q.x-.38*q.y));
-  c+=clouds.x*.096-.053;
-  return mix(c,vec3(.26,.316,.428),.92*opening);
+float sky(vec2 uv){
+  float aspect=size.x/size.y;
+  vec2 scale=vec2(aspect,1.);
+  bool portrait=aspect<1.09;
+  vec2 lunar=(uv-moon)*scale;
+  float radius=portrait?min(.068,aspect*.112):.083;
+  float r=length(lunar);
+  vec2 cloudUV=(uv*scale-vec2(.011*travel.x,0.))*vec2(.016,.073);
+  float cloud=texture2D(randomField,cloudUV).r;
+  cloud+=.47*texture2D(randomField,cloudUV*2.35).b;
+  cloud+=.23*texture2D(randomField,cloudUV*5.2).g;
+  float haze=smoothstep(.54,1.31,cloud);
+  float air=.029+.125*smoothstep(.0,.46,1.-uv.y);
+  float halo=exp(-max(0.,r-radius)*6.8);
+  air+=(.115+.19*haze)*halo+.18*pow(halo,6.);
+  vec2 grid=uv*scale*84.+pointer*.49;
+  float star=smoothstep(.959,1.,noise(floor(grid)))*(1.-smoothstep(.0,.103,length(fract(grid)-.5)));
+  air+=star*.56*(1.-haze)+.059*haze;
+  vec2 rock=lunar/radius;
+  float depth=sqrt(max(0.,1.-dot(rock,rock)));
+  rock*=1.24-.24*depth;
+  float rockField=texture2D(randomField,rock*.012).r
+    +.46*texture2D(randomField,rock*.031).g+.22*texture2D(randomField,rock*.094).b;
+  float maria=smoothstep(.71,1.22,rockField);
+  float cirrus=texture2D(randomField,cloudUV*vec2(1.6,3.8)).r;
+  float veil=smoothstep(.8,1.62,cloud+.32*cirrus);
+  float disc=1.09+.13*depth-.23*maria-.073*rockField-.095*rock.x-.32*veil;
+  float edge=1.6/size.y+.023*opening;
+  return mix(air,disc,(1.-.52*opening)*(1.-smoothstep(radius-edge,radius+edge,r)));
 }
 void main() {
   vec4 base=texture2D(picture,vUv);
@@ -86,20 +108,24 @@ void main() {
   }
   bloom*=.1;
   base=mix(base,bloom,.085+lens*.68);
+  // Soften the far skyline in the air column without blurring the case.
+  if(dz>13. && vUv.y>.46) {
+    vec2 stepY=vec2(0.,.0022);
+    vec4 mist=.5*(textureLod(picture,vUv+stepY,0.)+textureLod(picture,vUv-stepY,0.));
+    base=mix(base,mist,.46*smoothstep(13.,24.,dz));
+  }
   if(lens>.01){
     base.r+=.29*(texture2D(picture,vUv+stretch*.12).r-base.r)*lens;
     base.b+=.29*(texture2D(picture,vUv-stretch*.12).b-base.b)*lens;
   }
-  vec3 col=base.rgb+sky(vUv)*(1.-base.a);
+  vec3 col=base.rgb+vec3(sky(vUv))*(1.-base.a);
   col+=max(vec3(0.),bloom.rgb-.61)*.26;
   vec2 uv=vUv-.5;
   float t=travel.x;
   vec2 a=uv*vec2(.024,.102)-vec2(.003*t,0.);
   float veil=texture2D(randomField,a).r+.45*texture2D(randomField,a*2.35).b;
   float drift=exp(-19.*(uv.y+.166)*(uv.y+.166))*.19;
-  col=mix(col,vec3(.751,.802,.881),(.033+drift*.64+wind*.073)*veil);
-  float sun=length((uv-vec2(.301,.246)+pointer*.021)*vec2(size.x/size.y,1.));
-  col+=vec3(.173,.15,.123)*exp(-sun*4.2)*(1.-opening*.7);
+  col=mix(col,vec3(.29,.44,.68),(.033+drift*.64+wind*.073)*veil);
   float rim=length(d*vec2(size.x/size.y,1.));
   float halo=exp(-abs(rim-.234)*21.)*(1.-opening);
   col+=halo*vec3(.24,.41,.61)*(.06+.31*wind);
@@ -111,6 +137,7 @@ void main() {
   float shade=(1.-smoothstep(.19,.57,vUv.x))*(1.-smoothstep(.67,.97,vUv.y));
   col*=1.-.174*shade-.087*smoothstep(.78,.99,vUv.y);
   col*=1.-.411*dot(uv,uv)-.162*(1.-smoothstep(.0,.21,vUv.y));
-  col+=.021*(rand-.5);
-  gl_FragColor=vec4(col,1.);
+  float silver=dot(col,vec3(.23,.68,.09));
+  silver=1.08*silver-.019+.019*(rand-.5);
+  gl_FragColor=vec4(vec3(silver),1.);
 }

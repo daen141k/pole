@@ -1,0 +1,173 @@
+@font-face {
+  font-family: Onest;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/onest/files/onest-cyrillic-wght-normal.woff2') format('woff2');
+  unicode-range: U+0400-052F, U+2116;
+}
+@font-face {
+  font-family: Onest;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/onest/files/onest-latin-wght-normal.woff2') format('woff2');
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  --edge: clamp(22px, 3vw, 70px);
+  --edge-y: clamp(14px, 2.4vh, 52px);
+  scrollbar-width: none;
+  background: #e8e8e7;
+}
+body {
+  margin: 0;
+  height: 560vh;
+  font:
+    520 clamp(14px, 1.05vw, 19px)/1.2 Onest,
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+main {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  user-select: none;
+  background: radial-gradient(ellipse at 42% 55%, #fdfdfc 0%, #ececeb 62%, #d1d1d0 118%);
+}
+svg {
+  display: block;
+  width: 100%;
+}
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+canvas:active,
+.held canvas {
+  cursor: grabbing;
+}
+button {
+  color: inherit;
+  background: none;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: inherit;
+  min-height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+button:focus-visible,
+canvas:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+canvas:focus-visible {
+  outline-offset: -5px;
+}
+#load:has(#enter:not([hidden])) {
+  cursor: pointer;
+}
+#enter {
+  letter-spacing: -0.025em;
+  outline: none;
+  position: relative;
+}
+#enter::after {
+  content: '';
+  position: absolute;
+  bottom: 7px;
+  inset-inline: 24px;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.32s ease;
+}
+#enter:is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+}
+#load > div {
+  transition:
+    transform 0.44s ease,
+    opacity 0.28s;
+}
+#load.leaving > div {
+  opacity: 0;
+  transform: translateY(-9px);
+}
+#next {
+  position: absolute;
+  color: #fff;
+  mix-blend-mode: difference;
+  z-index: 1;
+  opacity: 0;
+  bottom: max(env(safe-area-inset-bottom), var(--edge-y));
+  right: max(env(safe-area-inset-right), var(--edge));
+  justify-content: center;
+}
+#next svg {
+  width: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.45;
+  transition: transform 0.48s cubic-bezier(0.18, 0.7, 0.25, 1);
+}
+#next:hover svg {
+  transform: translateY(5px);
+}
+#next.back svg {
+  transform: rotate(180deg);
+}
+#next.back:hover svg {
+  transform: rotate(180deg) translateY(5px);
+}
+.ready #next {
+  opacity: 1;
+  transition: opacity 0.76s 1.25s;
+}
+canvas.near {
+  cursor: grab;
+}
+canvas:not(.near):not(:active) {
+  cursor: default;
+}
+html.held canvas {
+  cursor: grabbing !important;
+}
+@media (max-width: 620px) {
+  :root {
+    --edge: 18px;
+    --edge-y: 14px;
+  }
+  body {
+    font-size: 13px;
+  }
+  #next svg {
+    width: 16px;
+  }
+}
+@media (max-height: 500px) {
+  :root {
+    --edge-y: 4px;
+  }
+  body {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

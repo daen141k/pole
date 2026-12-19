@@ -67,6 +67,8 @@ export function studio(canvas: HTMLCanvasElement) {
   })
   const depthPass = new MeshDepthMaterial()
   const uniforms = {
+    bodySpace: { value: new Matrix4() },
+    powderTime: { value: 0 },
     lightMatrix: { value: new Matrix4().multiplyMatrices(light.projectionMatrix, light.matrixWorldInverse) },
     shadows: { value: shadow.depthTexture },
     imprint: { value: engrave() },
@@ -93,7 +95,7 @@ export function studio(canvas: HTMLCanvasElement) {
   const anchors: Group[] = []
   const pose = movement(mechanism, metal, glass, anchors)
 
-  const { field, posts, sizePosts, gusts } = passField(uniforms, metal)
+  const { field, posts, sizePosts, gusts, displace } = passField(uniforms, metal)
   const flakes = blizzard(uniforms)
   scene.add(field, flakes)
   const target = new WebGLRenderTarget(1, 1, { depthTexture: new DepthTexture(1, 1), samples: 4 })
@@ -110,6 +112,7 @@ export function studio(canvas: HTMLCanvasElement) {
     frustum: { value: new Vector3(camera.near, camera.far, viewAngle) },
     size: { value: new Vector2() },
     pointer: { value: new Vector2() },
+    moon: { value: new Vector2() },
     focus: { value: new Vector3() },
   }
   const quad = new PlaneGeometry(2, 2)
@@ -139,6 +142,8 @@ export function studio(canvas: HTMLCanvasElement) {
     ratio = 1,
     level = 1
   const focus = new Vector3()
+  const center = new Vector3()
+  const pitchAxis = new Vector3(1, 0, 0)
   const clear = new Color(0)
   function resize(quality = level) {
     w = innerWidth
@@ -182,25 +187,46 @@ export function studio(canvas: HTMLCanvasElement) {
     const cx = mix(mobile ? 0.5 : 0.641, mobile ? 0.5 : 0.695, zoom) - x * 0.009 - wide * 0.061
     const cy = mix(mobile ? 0.612 : 0.508, mobile ? 0.591 : 0.502, zoom) + y * 0.009
     const distance = (height / viewAngle) * (1 + intro * 0.36 + hold * 0.047)
-    const orbit = x * 0.138 + Math.sin(t * 0.14) * 0.017 + 0.36 * wide - 0.31 * intro
-    const elevation = 0.106 + 0.041 * y + 0.176 * wide + 0.135 * intro
+    const contact = 1 - MathUtils.smoothstep(p, 0.045, 0.32)
+    const lateral = contact * x * (mobile ? 0.54 : 1)
+    const vertical = contact * y
+    const pan = mobile ? .009 * ratio : .043
+    const orbit = mix(.138, pan, contact) * (x + .22 * Math.sin(t * .14)) + .36 * wide - .31 * intro
+    const elevation = 0.106 + (0.041 - 0.033 * contact) * y + 0.176 * wide + 0.135 * intro
     camera.position
       .set(Math.sin(orbit) * Math.cos(elevation), Math.sin(elevation), Math.cos(orbit) * Math.cos(elevation))
       .multiplyScalar(distance)
     camera.lookAt(0, 0, 0)
     camera.setViewOffset(w, h, (0.5 - cx) * w, (0.5 - cy) * h, w, h)
     mechanism.rotation.set(
-      -0.26 - 0.52 * wide - 0.17 * zoom,
-      -0.56 + 0.37 * zoom - 0.26 * wide,
-      0.21 - 0.82 * p,
+      -0.26 - 0.52 * wide - 0.17 * zoom - 0.091 * vertical,
+      -0.56 + 0.37 * zoom - 0.26 * wide - 0.105 * lateral,
+      0.21 - 0.82 * p - 0.175 * lateral,
       'ZYX',
     )
     focus.set(-0.76, -0.73, 0.43).applyQuaternion(mechanism.quaternion).multiplyScalar(-zoom)
     mechanism.position.copy(focus)
-    mechanism.position.y += wide * 0.55 + hold * 0.22
-    const aim = Math.atan2(y + cy * 2 - 1, (x + 1 - cx * 2) * ratio) - mechanism.rotation.z
+    mechanism.position.x += lateral * 0.73
+    mechanism.position.y += wide * 0.55 + hold * 0.22 + vertical * 0.46
+    mechanism.position.z += lateral * 0.35 - vertical * 0.32
+    camera.updateMatrixWorld()
+    // Project a fixed direction at infinity. Only camera rotation and
+    // framing affect the moon, never the displacement of the watch.
+    const skyX = mobile ? .32 : -.383
+    const skyY = mobile ? .412 : .365
+    center.set(skyX * ratio * viewAngle, skyY * viewAngle, -1)
+      .applyAxisAngle(pitchAxis, -.106)
+      .transformDirection(camera.matrixWorldInverse)
+      .applyMatrix4(camera.projectionMatrix)
+    params.moon.value.set(.5 + center.x * .5, .5 + center.y * .5)
+    center.copy(mechanism.position).project(camera)
+    const aim = Math.atan2(y - center.y, (x - center.x) * ratio) - mechanism.rotation.z
     pose(clock, p, energy, hover, mobile, aim, hold)
     field.position.y = -MathUtils.smoothstep(p, 0.046, 0.68) * 6.41
+    mechanism.updateMatrix()
+    field.updateMatrix()
+    const body = uniforms.bodySpace.value.copy(mechanism.matrix).invert().multiply(field.matrix)
+    displace(body, performance.now() * .001)
     uniforms.pulse.value = energy
     uniforms.time.value = t
     uniforms.wind.value = hold + 0.24 * hover
@@ -225,8 +251,8 @@ export function studio(canvas: HTMLCanvasElement) {
     renderer.render(pass, screen)
     renderer.setRenderTarget(null)
     renderer.render(output, screen)
-    frame.cx = cx * w
-    frame.cy = cy * h
+    frame.cx = (center.x + 1) * w * .5
+    frame.cy = (1 - center.y) * h * .5
     frame.radius = (3 * h) / (distance * viewAngle)
     anchors.forEach((node, i) => {
       const point = targets[i].setFromMatrixPosition(node.matrixWorld).project(camera)

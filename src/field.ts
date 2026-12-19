@@ -1,4 +1,6 @@
 import {
+  Matrix4,
+  Vector3,
   DataTexture,
   RepeatWrapping,
   LinearFilter,
@@ -39,6 +41,7 @@ function hill(x: number, z: number, sx: number, sz: number) {
 }
 function elevation(x: number, z: number) {
   const distance = Math.max(0, -z)
+  const horizon = smoothstep(distance, 9, 41)
   let a = 0.58,
     ridge = 0,
     snow = 0
@@ -47,8 +50,9 @@ function elevation(x: number, z: number) {
   u += 0.63 * noise(u, v)
   for (let i = 0; i < 7; i++) {
     const n = noise(u + 11, v + 1) - 0.5
-    ridge += (0.26 - Math.abs(n)) * a
-    snow += a * n
+    const relief = a * (1 - .8 * horizon * smoothstep(i, 1, 5))
+    ridge += (0.26 - Math.abs(n)) * relief
+    snow += relief * n
     a *= 0.51
     const t = u
     u = 1.94 * t + 0.66 * v
@@ -66,7 +70,7 @@ function elevation(x: number, z: number) {
     5 * hill(x + 4, z + 43, 17, 8) +
     8.7 * hill(x - 14, z + 18, 7, 9) +
     7 * hill(x - 23, z + 38, 12, 8)
-  const back = distance * 0.024 + peaks * 0.74 + ridge * (2 + 0.31 * distance) + snow * 2
+  const back = -distance * 0.069 + peaks * 0.63 + ridge * (2 + 0.27 * distance) + snow * 1.7
   return (
     bed +
     drifts +
@@ -83,7 +87,9 @@ export function passField(uniforms: ShaderMaterial['uniforms'], metal: ShaderMat
   const pos = geo.attributes.position
   for (let i = 0; i < pos.count; i++) {
     const f = pos.getY(i) + 0.5
+    // Concentrate rows near the lip of the imprint without adding triangles.
     const z = 15 - 25 * f - 58 * f ** 4 + 27 * Math.max(0, 1 - f * 6) ** 3
+      + 28 * (f - .43) * Math.exp(-(((f - .43) / .145) ** 2))
     const x = pos.getX(i) * (22 + Math.max(0, -z) * 2.1 + 88 * (2 * pos.getX(i)) ** 8)
     pos.setXYZ(i, x, elevation(x, z), z)
   }
@@ -102,6 +108,118 @@ export function passField(uniforms: ShaderMaterial['uniforms'], metal: ShaderMat
     }
   }
   geo.setAttribute('exposure', new Float32BufferAttribute(exposure, 1))
+  // Sample only the snow under the case. Retain the compressed bed as the rim lifts.
+  const local = new Vector3()
+  const stride = geo.parameters.widthSegments + 1
+  const bed: Array<{
+    i: number, x: number, y: number, z: number,
+    depth: number, distance: number, heave: number, lip: number,
+    dx: number, dz: number, skew: number
+  }> = []
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), z = pos.getZ(i)
+    if (Math.abs(x) > 5.2 || Math.abs(z) > 5.2) continue
+    bed.push({
+      i, x, y: pos.getY(i), z, depth: 0, distance: 0, heave: 0,
+      lip: .31 + .038 * Math.sin(6*x + 4*z),
+      dx: 1 / (pos.getX(i+1) - pos.getX(i-1)),
+      dz: 1 / (pos.getZ(i+stride) - pos.getZ(i-stride)),
+      skew: pos.getX(i+stride) - pos.getX(i-stride),
+    })
+  }
+  const pressure = new Float32BufferAttribute(new Float32Array(pos.count * 3), 3)
+  const first = bed[0].i
+  const span = bed[bed.length - 1].i - first + 1
+  geo.setAttribute('pressure',pressure)
+  const dust = new BufferGeometry()
+  const origins = new Float32BufferAttribute(new Float32Array(6400*3),3)
+  dust.setAttribute('position',origins)
+  const plume = new Points(dust,new ShaderMaterial({
+    uniforms, transparent:true, depthWrite:false,
+    vertexShader:`attribute vec3 launch;
+      uniform float screenHeight,powderTime;
+      varying float fade, mist;
+      void main(){
+        float t=powderTime-launch.x;
+        if(t>1.15){gl_Position=vec4(2.,2.,2.,1.);gl_PointSize=1.;return;}
+        float s=fract(sin(float(gl_VertexID)*43.12)*7231.);
+        float j=fract(s*37.), k=fract(s*13.);
+        mist=step(.87,k);
+        float speed=launch.z;
+        vec3 v=vec3(launch.y*(1.3+3.6*s),1.25+3.15*j,.6+2.45*fract(s*73.))*speed;
+        vec3 q=position+v*t-vec3(0.,5.6*t*t,0.);
+        if(mist>.5) q=position+v*(1.-exp(-3.2*t))*.23+vec3(.62,-.13,.14)*t;
+        vec4 mv=modelViewMatrix*vec4(q,1.);
+        gl_Position=projectionMatrix*mv;
+        float diameter=mix(.034+.129*k*k,.37+1.55*t,mist);
+        gl_PointSize=clamp(screenHeight*diameter/max(.1,-mv.z),1.4,110.);
+        fade=mix(.78*(1.-smoothstep(.22,.91,t)),.069*(1.-smoothstep(.07,1.15,t)),mist);
+      }`,
+    fragmentShader:`varying float fade, mist;
+      void main(){
+        float a=1.-smoothstep(0.,.5,length(gl_PointCoord-.5));
+        gl_FragColor=vec4(vec3(.96),fade*mix(a,a*a,mist));
+      }`
+  }))
+  const launch = new Float32BufferAttribute(new Float32Array(origins.count*3).fill(-10),3)
+  dust.setAttribute('launch', launch)
+  plume.frustumCulled=false
+  field.add(plume)
+  let last=0, cursor=0, lastEmission=-1
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+  function displace(body:Matrix4, now:number) {
+    const active=last>0 && now-last<.25 && !reduced.matches
+    const dt=Math.min(.06,now-last)
+    last=now
+    uniforms.powderTime.value=now
+    let emitted=false
+    for (const cell of bed) {
+      const {x,y,z,i}=cell
+      local.set(x,y,z).applyMatrix4(body)
+      // Round the join between the face and the barrel. The front pushes
+      // loose snow ahead while compacted snow takes longer to refill.
+      const barrel = Math.sqrt(local.x**2+local.y**2)-2.98
+      const face = Math.abs(local.z)-1.23
+      const fillet = Math.max(0, .54-Math.abs(barrel-face))
+      const distance = Math.max(barrel, face) + fillet*fillet/2.16
+      const delta = active ? cell.distance-distance : 0
+      cell.distance = distance
+      const load = 1-smoothstep(distance,-.6,.33)
+      const edge = 1-smoothstep(Math.abs(distance-.39),0,.79)
+      cell.depth = Math.max(load, cell.depth*(1-dt*.52))
+      cell.heave = Math.min(.25, cell.heave*(1-dt*3.1)+Math.max(0,delta)*edge*.85)
+      const bank = edge*(cell.lip+cell.heave)
+      const height = bank-.88*cell.depth
+      pressure.setX(i,height)
+      const speed = Math.abs(delta)/Math.max(.001,dt)
+      if (local.z<-.4 || distance<.16 || distance>.77 || speed<.045) continue
+      const force = smoothstep(speed,.035,1.7)
+      const count = Math.min(3,Math.abs(delta)*edge*(delta>0?4.7:2.6))
+      for (let j=Math.random(); j<count; j++) {
+        const side = local.x + (Math.random()-.5)*1.8 < 0 ? -1 : 1
+        origins.setXYZ(cursor,x,y+height+.065,z)
+        launch.setXYZ(cursor,now,side,.51+.53*force)
+        cursor=(cursor+1)%origins.count
+        emitted=true
+      }
+    }
+    // Central differences on the nonuniform grid give a smooth normal
+    // across neighboring triangles, even in a steep track.
+    for (const {i,dx,dz,skew} of bed) {
+      const sx=(pressure.getX(i+1)-pressure.getX(i-1))*dx
+      const sz=(pressure.getX(i+stride)-pressure.getX(i-stride)-sx*skew)*dz
+      pressure.setY(i,sx)
+      pressure.setZ(i,sz)
+    }
+    pressure.clearUpdateRanges()
+    pressure.addUpdateRange(first*3,span*3)
+    pressure.needsUpdate=true
+    if(emitted) {
+      origins.needsUpdate=launch.needsUpdate=true
+      lastEmission=now
+    }
+    plume.visible=now-lastEmission<1.15
+  }
   field.add(
     new Mesh(
       geo,
@@ -110,7 +228,15 @@ export function passField(uniforms: ShaderMaterial['uniforms'], metal: ShaderMat
         fragmentShader: ground,
         vertexShader: `varying vec3 p,n;
     attribute float exposure;varying float lightLevel;
-    void main(){lightLevel=exposure;p=position;n=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    attribute vec3 pressure; varying float packedSnow;
+    void main(){
+      lightLevel=exposure;
+      p=position;
+      p.y+=pressure.x;
+      packedSnow=pressure.x;
+      n=normalize(normal-normal.y*vec3(pressure.y,0.,pressure.z));
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
+    }`,
       }),
     ),
   )
@@ -157,7 +283,8 @@ export function passField(uniforms: ShaderMaterial['uniforms'], metal: ShaderMat
       }`,
         fragmentShader: `varying vec2 tex;varying float shade;void main(){
         if(tex.x>.87+.26*abs(tex.y-.5)+.011*sin(tex.y*93.))discard;
-        gl_FragColor=vec4(vec3(.99,.215,.062)*shade+.032,1.);
+        float seam=1.-smoothstep(.01,.04,abs(tex.x-.17));
+        gl_FragColor=vec4(vec3(.78*shade+.09-.31*seam),1.);
       }`,
       }),
     )
@@ -173,7 +300,7 @@ export function passField(uniforms: ShaderMaterial['uniforms'], metal: ShaderMat
       z = ratio < 0.8 ? 4.08 : 6.1
     posts[0].parent!.position.set(x, elevation(x, z) - 0.13, z)
   }
-  return { field, posts, sizePosts, gusts }
+  return { field, posts, sizePosts, gusts, displace }
 }
 
 export function blizzard(uniforms: ShaderMaterial['uniforms']) {

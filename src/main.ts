@@ -1,7 +1,7 @@
 import { instruments } from './labels'
 import './style.css'
 import gsap from 'gsap'
-import { studio } from './studio'
+import { studio } from './lake'
 import { MathUtils } from 'three'
 import { Score } from './score'
 
@@ -30,7 +30,7 @@ modal.onclick = (e) => {
   const b = modal.getBoundingClientRect()
   if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) modal.close()
 }
-let soundWanted = true
+let soundWanted = false
 async function syncSound() {
   get('sound').setAttribute('aria-pressed', String(soundWanted))
   get('state').textContent = soundWanted ? 'Звук вкл' : 'Звук выкл'
@@ -49,30 +49,23 @@ get('sound').onclick = () => {
   soundWanted = !soundWanted
   void syncSound()
 }
-for (const event of ['pointerdown', 'touchend', 'keydown', 'click']) {
-  window.addEventListener(event, (e) => {
-    if (soundWanted && score.on && !get('sound').contains(e.target as Node)) score.unlock()
-  }, true)
-}
-const entry = get('entry')
-const enter = get<HTMLButtonElement>('entry-start')
-const main = document.querySelector('main')!
-main.inert = true
-void Promise.allSettled([
-  document.fonts.load('500 13px entry-mono', enter.textContent ?? ''),
-  score.preload(),
-]).then(() => {
-  get('entry-loading').hidden = true
-  enter.hidden = false
-  enter.focus({ preventScroll: true })
-})
-enter.addEventListener('click', () => {
+let welcomed = false
+function welcome(e: Event) {
+  if (welcomed) return
+  welcomed = true
+  if (get('sound').contains(e.target as Node)) return
+  soundWanted = true
   void syncSound()
-  main.inert = false
-  if (enter.matches(':focus-visible')) get('home').focus({ preventScroll: true })
-  entry.classList.add('is-leaving')
-  window.setTimeout(() => entry.remove(), reduced.matches ? 0 : 340)
-}, { once: true })
+}
+window.addEventListener('pointerdown', welcome, true)
+window.addEventListener(
+  'keydown',
+  (e) => {
+    if (['Enter', 'Space', 'ArrowUp', 'ArrowDown'].includes(e.code)) welcome(e)
+  },
+  true,
+)
+
 if (!document.fullscreenEnabled) get('full').style.visibility = 'hidden'
 get('full').onclick = async () => {
   try {
@@ -95,25 +88,22 @@ let destination = 0,
 function indicate(to: number) {
   destination = to
   page.classList.toggle('second', !!to)
-  get('prompt').textContent = to ? 'Вернуться' : 'Прокрутите вниз'
+  get('prompt').textContent = to ? 'Всплыть' : 'Погрузиться'
   get(to ? 'first' : 'last').removeAttribute('aria-current')
   get(to ? 'last' : 'first').setAttribute('aria-current', 'step')
 }
 function go(to: number) {
   if (to === destination && (motion.phase === to || timeline?.isActive())) return
   indicate(to)
-  score.shift()
   timeline?.kill()
   timeline = gsap.timeline()
   const delta = Math.abs(motion.phase - to)
   if (delta > 0.78 && !reduced.matches) {
-    timeline
-      .to(motion, { phase: 0.435, duration: to ? 1.52 : 1.75, ease: 'power1.inOut' })
-      .to(motion, { phase: to, duration: to ? 1.83 : 1.41, ease: 'power1.inOut' })
+    timeline.to(motion, { phase: to, duration: 4.12, ease: 'power1.inOut' })
   } else
     timeline.to(motion, {
       phase: to,
-      duration: reduced.matches ? 0.12 : 0.29 + delta * 2.35,
+      duration: reduced.matches ? 0 : 0.29 + delta * 2.35,
       ease: 'power1.inOut',
     })
 }
@@ -150,16 +140,15 @@ let px = 0,
   hold = 0,
   pressed = false,
   t = 0,
-  clock = 0,
-  uiTime = 0
+  slowX = 0,
+  slowY = 0
 let active = -1,
   startY = 0,
   inside = false
 function freeze(state: boolean) {
   if (pressed === state) return
   pressed = state
-  if (state) score.shift()
-  else if (hold > 0.7) score.release()
+  if (!state && hold > 0.7) score.release()
 }
 window.addEventListener('keydown', (e) => {
   if (modal.open || e.altKey || e.ctrlKey || e.metaKey) return
@@ -190,7 +179,7 @@ function track(e: PointerEvent) {
 }
 window.addEventListener('pointermove', (e) => {
   track(e)
-  if (e.pointerId === active && Math.abs(e.clientY - startY) > 48) {
+  if (e.pointerType === 'touch' && e.pointerId === active && Math.abs(e.clientY - startY) > 48) {
     freeze(false)
     go(Number(e.clientY < startY))
   }
@@ -234,8 +223,7 @@ function start() {
     level = 1
   let dirty = true,
     over = false,
-    wind = 0,
-    marker = -1
+    wind = 0
   canvas.addEventListener('webglcontextrestored', () => {
     dirty = true
   })
@@ -245,6 +233,7 @@ function start() {
     dirty = true
   })
   document.addEventListener('visibilitychange', () => {
+    score.visibility()
     if (!document.hidden) {
       prev = performance.now()
       dirty = true
@@ -270,10 +259,12 @@ function start() {
     x = MathUtils.damp(x, px * idle, 3.8, dt)
     y = MathUtils.damp(y, py * idle, 3.8, dt)
     hover = MathUtils.damp(hover, Number(over) * idle, 5, dt)
-    hold = MathUtils.damp(hold, Number(pressed), pressed ? 4.8 : 3.71, dt)
-    uiTime += dt * (uiTime < 1.46 ? 1 : 1 - MathUtils.smoothstep(hold, 0.69, 0.97))
-    t += dt * idle * (1 - MathUtils.smoothstep(hold, 0, 0.92))
-    clock += dt * idle * (1 - MathUtils.smoothstep(hold, 0, 0.87))
+    hold = reduced.matches
+      ? Number(pressed)
+      : MathUtils.damp(hold, Number(pressed), pressed ? 3.05 : 3.71, dt)
+    slowX = MathUtils.damp(slowX, px * idle, 12, dt)
+    slowY = MathUtils.damp(slowY, py * idle, 12, dt)
+    t += dt * idle * (1 - hold * 0.56)
     const { phase, intro } = motion
     const energy = score.update(phase, hold, x, wind)
     if (previousPhase !== phase) {
@@ -287,33 +278,12 @@ function start() {
         const s = 0.11 + energy * (value * 1.12 + 0.46 * Math.abs(Math.sin(now * 0.006 + i * 2)))
         bar.style.transform = 'scaleY(' + s + ')'
       })
-    const frameData = view.draw(t, clock, phase, energy, x, y, hover, hold, intro)
-    const dx = ((1 + px) * innerWidth) / 2 - frameData.cx,
-      dy = ((1 - py) * innerHeight) / 2 - frameData.cy
-    over = inside && Math.hypot(dx, dy) < frameData.radius * 1.13
-    let nearest = -1,
-      d = Math.min(80, innerWidth * 0.114)
-    if (inside && phase < 0.2)
-      for (let i = 0; i < view.gusts.length; i++) {
-        if (innerWidth / innerHeight < 0.8 && (i === 1 || i === 2)) continue
-        const pt = frameData.targets[10 + i]
-        const radius = Math.hypot(
-          ((1 + px) * innerWidth) / 2 - pt.x - 13,
-          ((1 - py) * innerHeight) / 2 - pt.y - 9,
-        )
-        if (radius < d) {
-          nearest = i
-          d = radius
-        }
-      }
-    if (nearest !== marker && nearest >= 0) score.type()
-    if (nearest >= 0 || wind < 0.015) marker = nearest
-    wind = 0
-    view.gusts.forEach((g, i) => {
-      g.value = MathUtils.damp(g.value, Number(i === nearest) * idle, 6.1, dt)
-      wind = Math.max(wind, g.value)
-    })
-    readouts(frameData.targets, phase, uiTime, clock, hover, hold, x, y, reduced.matches, marker, wind)
+    const frameData = view.draw(t, phase, energy, x, y, hover, hold, intro, slowX, slowY)
+    const dx = ((1 + px) * innerWidth) / 2 - frameData.cx
+    const dy = ((1 - py) * innerHeight) / 2 - frameData.cy
+    over = inside && Math.hypot(dx, dy * (phase > 0.5 ? 1 : 1.75)) < frameData.radius
+    wind = Math.min(1, Math.hypot(slowX - x, slowY - y))
+    readouts(frameData, phase, t, hover, hold, x, y, intro)
     if (interval > 0 && interval < 0.5 && !document.hidden) {
       frames++
       elapsed += interval
@@ -333,11 +303,13 @@ function start() {
     requestAnimationFrame(frame)
   }
   frame(prev)
-  gsap.to(motion, { intro: 0, duration: 2.55, ease: 'power3.out' })
+  get('entry').classList.add('ready')
+  if (!reduced.matches) gsap.to(motion, { intro: 0, duration: 2.9, ease: 'power3.out' })
 }
 try {
   start()
 } catch (error) {
+  get('entry').remove()
   console.error(error)
   get('notice').textContent = 'Для просмотра нужен WebGL 2. Проверьте аппаратное ускорение браузера.'
 }

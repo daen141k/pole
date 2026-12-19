@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="354" viewBox="0 0 1260 354">
+<defs>
+ <radialGradient id="veil" cx="48%" cy="15%" r="75%"><stop stop-color="#80807d"/><stop offset="1" stop-color="#181818"/></radialGradient>
+ <linearGradient id="clay"><stop stop-color="#dddcd5"/><stop offset=".34" stop-color="#9d9c99"/><stop offset=".65" stop-color="#4a4947"/><stop offset=".93" stop-color="#646461"/><stop offset="1" stop-color="#bdbcbb"/></linearGradient>
+ <path id="head" d="M183 209 165 205 160 193 166 188 160 181 163 174 158 171 162 163 151 159 150 153 165 132 159 114Q152 70 189 54T257 70Q292 102 256 154L248 164 242 198 220 213Z" fill="url(#clay)"/>
+ <clipPath id="window"><rect width="400" height="250"/></clipPath>
+</defs>
+<rect width="1260" height="354" fill="#101010"/>
+<g transform="translate(15,15)" clip-path="url(#window)">
+<rect width="400" height="250" fill="url(#veil)"/>
+<ellipse cx="204" cy="248" rx="120" ry="17" stroke="#aaa" fill="#171717"/>
+<g stroke="#d4d4d0" stroke-opacity=".16"><path d="M0 0v180"/><path d="M19 0v180"/><path d="M38 0v180"/><path d="M57 0v180"/><path d="M76 0v180"/><path d="M95 0v180"/><path d="M114 0v180"/><path d="M133 0v180"/><path d="M152 0v180"/><path d="M171 0v180"/><path d="M190 0v180"/><path d="M209 0v180"/><path d="M228 0v180"/><path d="M247 0v180"/><path d="M266 0v180"/><path d="M285 0v180"/><path d="M304 0v180"/><path d="M323 0v180"/><path d="M342 0v180"/><path d="M361 0v180"/><path d="M380 0v180"/><path d="M399 0v180"/></g>
+<use href="#head"/><path d="m168 131 25 6 8-7-11 5ZM161 173l26-4-16 5Z" fill="#181818"/>
+<path stroke="#181818" stroke-width="5" d="M155 88h124M153 115h127M148 142h126M146 165h129M155 192h110"/>
+<text font-family="Georgia" font-size="54" fill="#dedede" x="18" y="146">LAC<tspan x="266">UNA</tspan></text>
+</g>
+<g transform="translate(430,15)" clip-path="url(#window)">
+<rect width="400" height="250" fill="#242424"/><path d="M0 224 196 161 400 205V250H0Z" fill="#4a4b4a"/>
+<path d="M19 0Q176 93 250 0H330Q250 157 384 246L201 265Z" fill="url(#clay)"/>
+<path d="M22 0Q176 173 212 249" stroke="#ddddda" stroke-width="2" stroke-opacity=".54" fill="none"/><path d="M45 0Q180 167 226 249" stroke="#454444" stroke-width="7" stroke-opacity=".54" fill="none"/><path d="M68 0Q184 161 240 249" stroke="#ddddda" stroke-width="2" stroke-opacity=".54" fill="none"/><path d="M91 0Q188 155 254 249" stroke="#454444" stroke-width="7" stroke-opacity=".54" fill="none"/><path d="M114 0Q192 149 268 249" stroke="#ddddda" stroke-width="2" stroke-opacity=".54" fill="none"/><path d="M137 0Q196 143 282 249" stroke="#454444" stroke-width="7" stroke-opacity=".54" fill="none"/><path d="M160 0Q200 137 296 249" stroke="#ddddda" stroke-width="2" stroke-opacity=".54" fill="none"/><path d="M183 0Q204 131 310 249" stroke="#454444" stroke-width="7" stroke-opacity=".54" fill="none"/><path d="M206 0Q208 125 324 249" stroke="#ddddda" stroke-width="2" stroke-opacity=".54" fill="none"/><path d="M229 0Q212 119 338 249" stroke="#454444" stroke-width="7" stroke-opacity=".54" fill="none"/><path d="M252 0Q216 113 352 249" stroke="#ddddda" stroke-width="2" stroke-opacity=".54" fill="none"/><path d="M275 0Q220 107 366 249" stroke="#454444" stroke-width="7" stroke-opacity=".54" fill="none"/>
+<path d="M186 0Q208 80 265 250" fill="none" stroke="#eee" stroke-dasharray="4 2"/>
+</g>
+<g transform="translate(845,15)" clip-path="url(#window)">
+<rect width="400" height="250" fill="url(#veil)"/>
+<path d="M0 53 375 175 375 82 0 189Z" fill="#eee" fill-opacity=".29"/>
+<g stroke="#d5d5d3" fill="#161617" fill-opacity=".42">
+<ellipse cx="117" cy="126" rx="43" ry="141" transform="rotate(-13 117 126)" stroke-width="7"/>
+<ellipse cx="192" cy="126" rx="27" ry="101" transform="rotate(13 192 126)" stroke-width="2"/>
+<ellipse cx="250" cy="126" rx="35" ry="79" transform="rotate(21 250 126)" stroke-width="11"/>
+<ellipse cx="309" cy="126" rx="25" ry="61" stroke-width="6"/>
+<path d="M0 53 375 175 M375 82 0 189"/>
+</g>
+</g>
+<g font-family="Georgia" font-size="22" fill="#efeee9"><text x="16" y="306">I. Lacuna</text><text x="431" y="306">II. Шов</text><text x="846" y="306">III. Умбра</text></g>
+<g font-family="Arial" font-size="14" fill="#999"><text x="16" y="335">Интервал между срезами</text><text x="431" y="335">Натяжение и падение ткани</text><text x="846" y="335">Фокус в перевёрнутой комнате</text></g>
+</svg>

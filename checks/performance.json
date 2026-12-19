@@ -1,0 +1,146 @@
+{
+  "chrome": "159.0.8154.112",
+  "url": "http://127.0.0.1:4622/lacuna/",
+  "runs": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "deviceScaleFactor": 1,
+      "readyObserved": 1163.3999999985099,
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "info": "[340248,34,43,10]",
+      "bytes": 4997801,
+      "metrics": [
+        {
+          "type": "idle",
+          "n": 540,
+          "meanFPS": 179.9,
+          "p50": 5.6,
+          "p95": 5.7,
+          "max": 5.9,
+          "over33ms": 0,
+          "res": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "type": "cursor",
+          "n": 480,
+          "meanFPS": 160.5,
+          "p50": 5.6,
+          "p95": 11.1,
+          "max": 88.8,
+          "over33ms": 2,
+          "res": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "type": "scroll",
+          "n": 1220,
+          "meanFPS": 179.5,
+          "p50": 5.6,
+          "p95": 5.7,
+          "max": 22.1,
+          "over33ms": 0,
+          "res": [
+            1920,
+            1080
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1,
+      "readyObserved": 404.1000000014901,
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "info": "[340248,34,43,10]",
+      "bytes": 4997801,
+      "metrics": [
+        {
+          "type": "idle",
+          "n": 540,
+          "meanFPS": 179.9,
+          "p50": 5.6,
+          "p95": 5.7,
+          "max": 5.9,
+          "over33ms": 0,
+          "res": [
+            1440,
+            900
+          ]
+        },
+        {
+          "type": "cursor",
+          "n": 508,
+          "meanFPS": 170.2,
+          "p50": 5.6,
+          "p95": 11.1,
+          "max": 11.2,
+          "over33ms": 0,
+          "res": [
+            1440,
+            900
+          ]
+        },
+        {
+          "type": "scroll",
+          "n": 1218,
+          "meanFPS": 179.2,
+          "p50": 5.6,
+          "p95": 5.7,
+          "max": 33.4,
+          "over33ms": 1,
+          "res": [
+            1440,
+            900
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2,
+      "readyObserved": 406,
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "info": "[340248,34,43,10]",
+      "bytes": 4997801,
+      "metrics": [
+        {
+          "type": "idle",
+          "n": 540,
+          "meanFPS": 179.9,
+          "p50": 5.6,
+          "p95": 5.7,
+          "max": 5.8,
+          "over33ms": 0,
+          "res": [
+            741,
+            1603
+          ]
+        },
+        {
+          "type": "scroll",
+          "n": 1218,
+          "meanFPS": 179.2,
+          "p50": 5.6,
+          "p95": 5.7,
+          "max": 33.1,
+          "over33ms": 0,
+          "res": [
+            741,
+            1603
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

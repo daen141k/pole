@@ -117,12 +117,13 @@ void main(){
   if(rock)col=mix(col,frost,.47)+ice.r*.104;
   if(crust)col=frost*.886+.057*ice.x;
   if(lit)col=vec3(.83,.938,1.)+wind*.22;
-  if(color.r-color.b>.48)col=mix(col,vec3(.94,.25,.085)*(.68+.32*shadow),.77);
+  if(color.r-color.b>.48)col=mix(col,vec3(.93)*(.67+.33*shadow),.91);
   float rim=pow(1.-clamp(dot(n,eye),0.,1.),2.);
   col+=rim*max(n.x+.24,0.)*vec3(.18,.212,.244)*shadow;
   col=mix(col,(col-.47)*1.23+.455,.82);
   col+=vec3(.18,.271,.359)*(.1+wind+.13*pulse)*exp(-abs(length(vLocal.xy)-2.57)*4.);
   col*=1.-.27*(1.-opening)*(1.-smoothstep(-1.41,-.54,vPosition.y));
   col=min(vec3(.754),col)+.172*(1.-exp(-max(vec3(0.),col-.754)*5.81));
+  if(color.r-color.b<.48) col*=vec3(.49,.65,.85)+vec3(.33)*smoothstep(.58,.93,col.b);
   gl_FragColor=vec4(col,1.);
 }

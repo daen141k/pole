@@ -1,0 +1,257 @@
+{
+  "url": "http://127.0.0.1:4630/pole/?v=4",
+  "start": "2026-12-19T23:26:04.672Z",
+  "runs": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "deviceScaleFactor": 1,
+      "emulatedMobile": false,
+      "errors": [],
+      "metrics": [
+        {
+          "type": "idle",
+          "n": 540,
+          "durationMs": 3001.2,
+          "meanFPS": 179.9,
+          "p50": 5.6,
+          "p95": 5.6,
+          "p99": 5.7,
+          "max": 6,
+          "over33ms": 0,
+          "resStart": [
+            2440,
+            1373
+          ],
+          "res": [
+            2440,
+            1373
+          ],
+          "peakTouch": 0,
+          "progress": 0
+        },
+        {
+          "type": "drag",
+          "n": 592,
+          "durationMs": 3401.5,
+          "meanFPS": 174,
+          "p50": 5.6,
+          "p95": 5.6,
+          "p99": 5.7,
+          "max": 116.8,
+          "over33ms": 1,
+          "resStart": [
+            2440,
+            1373
+          ],
+          "res": [
+            2440,
+            1373
+          ],
+          "peakTouch": 1,
+          "progress": 0
+        },
+        {
+          "type": "scroll",
+          "n": 1135,
+          "durationMs": 6802.7,
+          "meanFPS": 166.8,
+          "p50": 5.6,
+          "p95": 11.1,
+          "p99": 11.2,
+          "max": 50,
+          "over33ms": 1,
+          "resStart": [
+            2440,
+            1373
+          ],
+          "res": [
+            2440,
+            1373
+          ],
+          "peakTouch": 0.003,
+          "progress": 0.99711
+        }
+      ],
+      "loadedObserved": 1034,
+      "readyObserved": 1082,
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "info": {
+        "triangles": 24324,
+        "calls": 3,
+        "geometries": 3,
+        "textures": 1
+      },
+      "bytes": 184352,
+      "finalProgress": 1
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1,
+      "emulatedMobile": false,
+      "errors": [],
+      "metrics": [
+        {
+          "type": "idle",
+          "n": 540,
+          "durationMs": 3001.1,
+          "meanFPS": 179.9,
+          "p50": 5.6,
+          "p95": 5.6,
+          "p99": 5.7,
+          "max": 5.7,
+          "over33ms": 0,
+          "resStart": [
+            2059,
+            1287
+          ],
+          "res": [
+            2059,
+            1287
+          ],
+          "peakTouch": 0,
+          "progress": 0
+        },
+        {
+          "type": "drag",
+          "n": 606,
+          "durationMs": 3401.3,
+          "meanFPS": 178.2,
+          "p50": 5.6,
+          "p95": 5.6,
+          "p99": 5.7,
+          "max": 38.9,
+          "over33ms": 1,
+          "resStart": [
+            2059,
+            1287
+          ],
+          "res": [
+            2059,
+            1287
+          ],
+          "peakTouch": 1,
+          "progress": 0
+        },
+        {
+          "type": "scroll",
+          "n": 1169,
+          "durationMs": 6802.6,
+          "meanFPS": 171.8,
+          "p50": 5.6,
+          "p95": 5.7,
+          "p99": 11.2,
+          "max": 16.8,
+          "over33ms": 0,
+          "resStart": [
+            2059,
+            1287
+          ],
+          "res": [
+            2059,
+            1287
+          ],
+          "peakTouch": 0.003,
+          "progress": 0.99715
+        }
+      ],
+      "loadedObserved": 196,
+      "readyObserved": 218,
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "info": {
+        "triangles": 24324,
+        "calls": 3,
+        "geometries": 3,
+        "textures": 1
+      },
+      "bytes": 184352,
+      "finalProgress": 1
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2,
+      "emulatedMobile": true,
+      "errors": [],
+      "metrics": [
+        {
+          "type": "idle",
+          "n": 540,
+          "durationMs": 3001.2,
+          "meanFPS": 179.9,
+          "p50": 5.6,
+          "p95": 5.6,
+          "p99": 5.7,
+          "max": 5.7,
+          "over33ms": 0,
+          "resStart": [
+            780,
+            1688
+          ],
+          "res": [
+            780,
+            1688
+          ],
+          "peakTouch": 0,
+          "progress": 0
+        },
+        {
+          "type": "drag",
+          "n": 611,
+          "durationMs": 3401.3,
+          "meanFPS": 179.6,
+          "p50": 5.6,
+          "p95": 5.6,
+          "p99": 5.7,
+          "max": 11.1,
+          "over33ms": 0,
+          "resStart": [
+            780,
+            1688
+          ],
+          "res": [
+            780,
+            1688
+          ],
+          "peakTouch": 1,
+          "progress": 0
+        },
+        {
+          "type": "scroll",
+          "n": 1224,
+          "durationMs": 6802.7,
+          "meanFPS": 179.9,
+          "p50": 5.6,
+          "p95": 5.6,
+          "p99": 5.7,
+          "max": 5.7,
+          "over33ms": 0,
+          "resStart": [
+            780,
+            1688
+          ],
+          "res": [
+            780,
+            1688
+          ],
+          "peakTouch": 0.0029,
+          "progress": 0.99715
+        }
+      ],
+      "loadedObserved": 468,
+      "readyObserved": 494,
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "info": {
+        "triangles": 24324,
+        "calls": 3,
+        "geometries": 3,
+        "textures": 1
+      },
+      "bytes": 184352,
+      "finalProgress": 1
+    }
+  ],
+  "chrome": "159.0.8154.112",
+  "end": "2026-12-19T23:27:02.271Z"
+}

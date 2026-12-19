@@ -3,6 +3,7 @@ uniform float time,wind,opening;
 uniform vec3 source;
 varying vec3 p,n;
 varying float lightLevel;
+varying float packedSnow;
 
 vec3 grain(vec2 q){
  return texture2D(randomField,q/256.).rgb-.5;
@@ -33,11 +34,20 @@ void main(){
  float drift=grain(vec2(uv.x*.52-time*.71,uv.y*1.73)).y+.43*grain(uv*vec2(1.35,6.1)-vec2(time*1.31,0.)).z;
  col=mix(col,vec3(.864,.905,.95),(.145+.17*wind)*smoothstep(-.33,.63,drift));
  float far=max(0.,-p.z);
- float mist=1.-exp(-far*.057);
- mist+=.22*exp(-.51*abs(p.y+.83))*smoothstep(1.,13.,far);
+ float peaks=smoothstep(5.,20.,far);
+ float mist=1.-exp(-far*.026);
+ float valley=exp(-.61*abs(p.y+.62))*smoothstep(1.,12.,far);
  float powder=grain(vec2(uv.x*.19-.44*time,uv.y*.43)).x;
- mist+=smoothstep(-.21,.52,powder)*.14;
- vec3 fog=mix(vec3(.465,.515,.6),vec3(.804,.834,.871),smoothstep(-.49,.71,-eye.x));
- col=mix(col,fog,clamp(mist,0.,1.));
- gl_FragColor=vec4(mix(col,vec3(.176,.214,.298),.82*opening),1.);
+ float wisp=grain(uv*vec2(.34,1.63)-vec2(.2*time,0.)).y;
+ float blowing=smoothstep(-.21,.52,powder+.42*wisp);
+ float tone=dot(col,vec3(.21,.72,.07))*.41;
+ float side=smoothstep(.22,.96,light)*lightLevel;
+ float crags=.027+.057*cavity+.128*side+.02*c.z;
+ tone=mix(tone,crags,peaks);
+ tone=mix(tone,.114,.87*mist);
+ tone+=.032*smoothstep(12.,44.,far)*(.42+.58*blowing);
+ tone+=valley*(.036+.113*blowing)+.044*blowing*(1.-peaks);
+ tone*=1.+min(0.,packedSnow)*.55;
+ tone+=max(0.,packedSnow)*(.27+.49*max(0.,light));
+ gl_FragColor=vec4(vec3(mix(tone,.055,.82*opening)),1.);
 }

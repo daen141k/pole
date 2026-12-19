@@ -1,0 +1,1468 @@
+{
+  "url": "http://127.0.0.1:4622/lacuna/",
+  "start": "2026-12-19T20:35:17.404Z",
+  "tests": [
+    {
+      "name": "1440x900 loaded",
+      "ok": true,
+      "detail": {
+        "readyObservedMs": 877
+      }
+    },
+    {
+      "name": "seek 00",
+      "ok": true,
+      "detail": {
+        "progress": 0,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 0,
+        "sound": "false"
+      }
+    },
+    {
+      "name": "00 bounds",
+      "ok": true,
+      "detail": {
+        "rects": {
+          "#scene": [
+            0,
+            0,
+            1440,
+            900
+          ],
+          "#about": [
+            1291,
+            43,
+            94,
+            44
+          ],
+          "#next": [
+            667,
+            800,
+            106,
+            72
+          ],
+          "#sound": [
+            1123,
+            43,
+            122,
+            44
+          ]
+        },
+        "issues": []
+      }
+    },
+    {
+      "name": "seek 10",
+      "ok": true,
+      "detail": {
+        "progress": 0.1,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 0.1,
+        "sound": "false"
+      }
+    },
+    {
+      "name": "10 bounds",
+      "ok": true,
+      "detail": {
+        "rects": {
+          "#scene": [
+            0,
+            0,
+            1440,
+            900
+          ],
+          "#about": [
+            1291,
+            43,
+            94,
+            44
+          ],
+          "#next": [
+            674,
+            800,
+            93,
+            72
+          ],
+          "#sound": [
+            1123,
+            43,
+            122,
+            44
+          ]
+        },
+        "issues": []
+      }
+    },
+    {
+      "name": "seek 25",
+      "ok": true,
+      "detail": {
+        "progress": 0.25,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 0.25,
+        "sound": "false"
+      }
+    },
+    {
+      "name": "25 bounds",
+      "ok": true,
+      "detail": {
+        "rects": {
+          "#scene": [
+            0,
+            0,
+            1440,
+            900
+          ],
+          "#about": [
+            1291,
+            43,
+            94,
+            44
+          ],
+          "#next": [
+            674,
+            800,
+            93,
+            72
+          ],
+          "#sound": [
+            1123,
+            43,
+            122,
+            44
+          ]
+        },
+        "issues": []
+      }
+    },
+    {
+      "name": "seek 50",
+      "ok": true,
+      "detail": {
+        "progress": 0.5,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 0.5,
+        "sound": "false"
+      }
+    },
+    {
+      "name": "50 bounds",
+      "ok": true,
+      "detail": {
+        "rects": {
+          "#scene": [
+            0,
+            0,
+            1440,
+            900
+          ],
+          "#about": [
+            1291,
+            43,
+            94,
+            44
+          ],
+          "#next": [
+            674,
+            800,
+            93,
+            72
+          ],
+          "#sound": [
+            1123,
+            43,
+            122,
+            44
+          ]
+        },
+        "issues": []
+      }
+    },
+    {
+      "name": "stop halfway",
+      "ok": true,
+      "detail": {
+        "progress": 0.5,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 0.5,
+        "sound": "false"
+      }
+    },
+    {
+      "name": "seek 75",
+      "ok": true,
+      "detail": {
+        "progress": 0.75,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 0.75,
+        "sound": "false"
+      }
+    },
+    {
+      "name": "75 bounds",
+      "ok": true,
+      "detail": {
+        "rects": {
+          "#scene": [
+            0,
+            0,
+            1440,
+            900
+          ],
+          "#about": [
+            1291,
+            43,
+            94,
+            44
+          ],
+          "#next": [
+            674,
+            800,
+            93,
+            72
+          ],
+          "#sound": [
+            1123,
+            43,
+            122,
+            44
+          ]
+        },
+        "issues": []
+      }
+    },
+    {
+      "name": "seek 90",
+      "ok": true,
+      "detail": {
+        "progress": 0.9,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 0.9,
+        "sound": "false"
+      }
+    },
+    {
+      "name": "90 bounds",
+      "ok": true,
+      "detail": {
+        "rects": {
+          "#scene": [
+            0,
+            0,
+            1440,
+            900
+          ],
+          "#about": [
+            1291,
+            43,
+            94,
+            44
+          ],
+          "#next": [
+            674,
+            800,
+            93,
+            72
+          ],
+          "#sound": [
+            1123,
+            43,
+            122,
+            44
+          ]
+        },
+        "issues": []
+      }
+    },
+    {
+      "name": "seek 100",
+      "ok": true,
+      "detail": {
+        "progress": 1,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 1,
+        "sound": "false"
+      }
+    },
+    {
+      "name": "100 bounds",
+      "ok": true,
+      "detail": {
+        "rects": {
+          "#scene": [
+            0,
+            0,
+            1440,
+            900
+          ],
+          "#about": [
+            1291,
+            43,
+            94,
+            44
+          ],
+          "#next": [
+            671,
+            800,
+            98,
+            72
+          ],
+          "#sound": [
+            1123,
+            43,
+            122,
+            44
+          ]
+        },
+        "issues": []
+      }
+    },
+    {
+      "name": "return to face",
+      "ok": true,
+      "detail": {
+        "progress": 0,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 0,
+        "sound": "true"
+      }
+    },
+    {
+      "name": "sound on",
+      "ok": true,
+      "detail": {
+        "progress": 0,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 0,
+        "sound": "true"
+      }
+    },
+    {
+      "name": "sound off",
+      "ok": true,
+      "detail": {
+        "progress": 0,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 0,
+        "sound": "false"
+      }
+    },
+    {
+      "name": "slow hover hits plaster",
+      "ok": true,
+      "detail": {
+        "progress": 0,
+        "layer": 3,
+        "touch": 0.22,
+        "scroll": 0,
+        "sound": "false"
+      }
+    },
+    {
+      "name": "fast return and hold",
+      "ok": true,
+      "detail": {
+        "progress": 0,
+        "layer": 3,
+        "touch": 1,
+        "scroll": 0,
+        "sound": "false"
+      }
+    },
+    {
+      "name": "horizontal drag holds layer",
+      "ok": true,
+      "detail": {
+        "progress": 0,
+        "layer": 3,
+        "touch": 1,
+        "scroll": 0,
+        "sound": "false"
+      }
+    },
+    {
+      "name": "release away from face",
+      "ok": true,
+      "detail": {
+        "progress": 0,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 0,
+        "sound": "false"
+      }
+    },
+    {
+      "name": "mute survives click, hold, drag",
+      "ok": true,
+      "detail": {
+        "progress": 0,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 0,
+        "sound": "false"
+      }
+    },
+    {
+      "name": "notes bounds",
+      "ok": true,
+      "detail": {
+        "rects": {
+          "#notes": [
+            0,
+            0,
+            1440,
+            900
+          ],
+          "#close": [
+            1341,
+            39,
+            44,
+            44
+          ]
+        },
+        "issues": []
+      }
+    },
+    {
+      "name": "notes closes",
+      "ok": true
+    },
+    {
+      "name": "advance button",
+      "ok": true,
+      "detail": {
+        "progress": 0.34,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 0.34,
+        "sound": "false"
+      }
+    },
+    {
+      "name": "keyboard Home",
+      "ok": true,
+      "detail": {
+        "progress": 0,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 0,
+        "sound": "false"
+      }
+    },
+    {
+      "name": "keyboard arrows",
+      "ok": true,
+      "detail": {
+        "down": {
+          "progress": 0.00889,
+          "layer": -1,
+          "touch": 0,
+          "scroll": 0.008888888888888889,
+          "sound": "false"
+        },
+        "up": {
+          "progress": 0,
+          "layer": -1,
+          "touch": 0,
+          "scroll": 0,
+          "sound": "false"
+        }
+      }
+    },
+    {
+      "name": "keyboard End",
+      "ok": true,
+      "detail": {
+        "progress": 1,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 1,
+        "sound": "false"
+      }
+    },
+    {
+      "name": "replay button",
+      "ok": true,
+      "detail": {
+        "progress": 0,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 0,
+        "sound": "false"
+      }
+    },
+    {
+      "name": "slow scroll",
+      "ok": true,
+      "detail": {
+        "progress": 0.21111,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 0.2111111111111111,
+        "sound": "false"
+      }
+    },
+    {
+      "name": "fast scroll",
+      "ok": true,
+      "detail": {
+        "progress": 1,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 1,
+        "sound": "false"
+      }
+    },
+    {
+      "name": "reverse scroll",
+      "ok": true,
+      "detail": {
+        "progress": 0.79556,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 0.7955555555555556,
+        "sound": "false"
+      }
+    },
+    {
+      "name": "reverse to start",
+      "ok": true,
+      "detail": {
+        "progress": 0,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 0,
+        "sound": "false"
+      }
+    },
+    {
+      "name": "mute persists through navigation",
+      "ok": true,
+      "detail": {
+        "progress": 0,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 0,
+        "sound": "false"
+      }
+    },
+    {
+      "name": "reset for resize",
+      "ok": true,
+      "detail": {
+        "progress": 0,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 0,
+        "sound": "false"
+      }
+    },
+    {
+      "name": "1920x1080 bounds",
+      "ok": true,
+      "detail": {
+        "rects": {
+          "#scene": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "#about": [
+            1736,
+            51,
+            111,
+            44
+          ],
+          "#next": [
+            898,
+            970,
+            124,
+            76
+          ],
+          "#sound": [
+            1532,
+            51,
+            142,
+            44
+          ]
+        },
+        "issues": []
+      }
+    },
+    {
+      "name": "1366x768 bounds",
+      "ok": true,
+      "detail": {
+        "rects": {
+          "#scene": [
+            0,
+            0,
+            1366,
+            768
+          ],
+          "#about": [
+            1223,
+            37,
+            91,
+            44
+          ],
+          "#next": [
+            632,
+            674,
+            102,
+            71
+          ],
+          "#sound": [
+            1061,
+            37,
+            118,
+            44
+          ]
+        },
+        "issues": []
+      }
+    },
+    {
+      "name": "1280x720 bounds",
+      "ok": true,
+      "detail": {
+        "rects": {
+          "#scene": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "#about": [
+            1143,
+            35,
+            88,
+            44
+          ],
+          "#next": [
+            591,
+            628,
+            99,
+            71
+          ],
+          "#sound": [
+            988,
+            35,
+            115,
+            44
+          ]
+        },
+        "issues": []
+      }
+    },
+    {
+      "name": "1024x768 bounds",
+      "ok": true,
+      "detail": {
+        "rects": {
+          "#scene": [
+            0,
+            0,
+            1024,
+            768
+          ],
+          "#about": [
+            897,
+            37,
+            88,
+            44
+          ],
+          "#next": [
+            463,
+            674,
+            99,
+            71
+          ],
+          "#sound": [
+            750,
+            37,
+            115,
+            44
+          ]
+        },
+        "issues": []
+      }
+    },
+    {
+      "name": "390x844 loaded",
+      "ok": true,
+      "detail": {
+        "readyObservedMs": 388
+      }
+    },
+    {
+      "name": "390x844 bounds",
+      "ok": true,
+      "detail": {
+        "rects": {
+          "#scene": [
+            0,
+            0,
+            390,
+            844
+          ],
+          "#about": [
+            287,
+            32,
+            82,
+            44
+          ],
+          "#next": [
+            279,
+            765,
+            90,
+            44
+          ],
+          "#sound": [
+            163,
+            32,
+            100,
+            44
+          ]
+        },
+        "issues": []
+      }
+    },
+    {
+      "name": "touch hold and drag",
+      "ok": true,
+      "detail": {
+        "progress": 0,
+        "layer": 4,
+        "touch": 1,
+        "scroll": 0,
+        "sound": "true"
+      }
+    },
+    {
+      "name": "vertical swipe",
+      "ok": true,
+      "detail": {
+        "progress": 0.10972,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 0.10971563981042654,
+        "sound": "true"
+      }
+    },
+    {
+      "name": "seek 390x844-50",
+      "ok": true,
+      "detail": {
+        "progress": 0.5,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 0.5,
+        "sound": "true"
+      }
+    },
+    {
+      "name": "390x844-50 bounds",
+      "ok": true,
+      "detail": {
+        "rects": {
+          "#scene": [
+            0,
+            0,
+            390,
+            844
+          ],
+          "#about": [
+            287,
+            32,
+            82,
+            44
+          ],
+          "#next": [
+            290,
+            765,
+            79,
+            44
+          ],
+          "#sound": [
+            173,
+            32,
+            90,
+            44
+          ]
+        },
+        "issues": []
+      }
+    },
+    {
+      "name": "seek 390x844-100",
+      "ok": true,
+      "detail": {
+        "progress": 1,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 1,
+        "sound": "true"
+      }
+    },
+    {
+      "name": "390x844-100 bounds",
+      "ok": true,
+      "detail": {
+        "rects": {
+          "#scene": [
+            0,
+            0,
+            390,
+            844
+          ],
+          "#about": [
+            287,
+            32,
+            82,
+            44
+          ],
+          "#next": [
+            285,
+            765,
+            84,
+            44
+          ],
+          "#sound": [
+            173,
+            32,
+            90,
+            44
+          ]
+        },
+        "issues": []
+      }
+    },
+    {
+      "name": "360x800 loaded",
+      "ok": true,
+      "detail": {
+        "readyObservedMs": 379
+      }
+    },
+    {
+      "name": "360x800 bounds",
+      "ok": true,
+      "detail": {
+        "rects": {
+          "#scene": [
+            0,
+            0,
+            360,
+            800
+          ],
+          "#about": [
+            258,
+            30,
+            82,
+            44
+          ],
+          "#next": [
+            251,
+            723,
+            90,
+            44
+          ],
+          "#sound": [
+            136,
+            30,
+            100,
+            44
+          ]
+        },
+        "issues": []
+      }
+    },
+    {
+      "name": "seek 360x800-50",
+      "ok": true,
+      "detail": {
+        "progress": 0.5,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 0.5,
+        "sound": "false"
+      }
+    },
+    {
+      "name": "360x800-50 bounds",
+      "ok": true,
+      "detail": {
+        "rects": {
+          "#scene": [
+            0,
+            0,
+            360,
+            800
+          ],
+          "#about": [
+            258,
+            30,
+            82,
+            44
+          ],
+          "#next": [
+            262,
+            723,
+            79,
+            44
+          ],
+          "#sound": [
+            136,
+            30,
+            100,
+            44
+          ]
+        },
+        "issues": []
+      }
+    },
+    {
+      "name": "seek 360x800-100",
+      "ok": true,
+      "detail": {
+        "progress": 1,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 1,
+        "sound": "false"
+      }
+    },
+    {
+      "name": "360x800-100 bounds",
+      "ok": true,
+      "detail": {
+        "rects": {
+          "#scene": [
+            0,
+            0,
+            360,
+            800
+          ],
+          "#about": [
+            258,
+            30,
+            82,
+            44
+          ],
+          "#next": [
+            257,
+            723,
+            84,
+            44
+          ],
+          "#sound": [
+            136,
+            30,
+            100,
+            44
+          ]
+        },
+        "issues": []
+      }
+    },
+    {
+      "name": "320x568 loaded",
+      "ok": true,
+      "detail": {
+        "readyObservedMs": 425
+      }
+    },
+    {
+      "name": "320x568 bounds",
+      "ok": true,
+      "detail": {
+        "rects": {
+          "#scene": [
+            0,
+            0,
+            320,
+            568
+          ],
+          "#about": [
+            221,
+            14,
+            82,
+            44
+          ],
+          "#next": [
+            213,
+            507,
+            90,
+            44
+          ],
+          "#sound": [
+            101,
+            14,
+            100,
+            44
+          ]
+        },
+        "issues": []
+      }
+    },
+    {
+      "name": "notes-mobile bounds",
+      "ok": true,
+      "detail": {
+        "rects": {
+          "#notes": [
+            0,
+            0,
+            320,
+            568
+          ],
+          "#close": [
+            259,
+            14,
+            44,
+            44
+          ]
+        },
+        "issues": []
+      }
+    },
+    {
+      "name": "notes-mobile closes",
+      "ok": true
+    },
+    {
+      "name": "seek 320x568-50",
+      "ok": true,
+      "detail": {
+        "progress": 0.5,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 0.5,
+        "sound": "false"
+      }
+    },
+    {
+      "name": "320x568-50 bounds",
+      "ok": true,
+      "detail": {
+        "rects": {
+          "#scene": [
+            0,
+            0,
+            320,
+            568
+          ],
+          "#about": [
+            221,
+            14,
+            82,
+            44
+          ],
+          "#next": [
+            224,
+            507,
+            79,
+            44
+          ],
+          "#sound": [
+            101,
+            14,
+            100,
+            44
+          ]
+        },
+        "issues": []
+      }
+    },
+    {
+      "name": "seek 320x568-100",
+      "ok": true,
+      "detail": {
+        "progress": 1,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 1,
+        "sound": "false"
+      }
+    },
+    {
+      "name": "320x568-100 bounds",
+      "ok": true,
+      "detail": {
+        "rects": {
+          "#scene": [
+            0,
+            0,
+            320,
+            568
+          ],
+          "#about": [
+            221,
+            14,
+            82,
+            44
+          ],
+          "#next": [
+            219,
+            507,
+            84,
+            44
+          ],
+          "#sound": [
+            101,
+            14,
+            100,
+            44
+          ]
+        },
+        "issues": []
+      }
+    },
+    {
+      "name": "1280x720 loaded",
+      "ok": true,
+      "detail": {
+        "readyObservedMs": 369
+      }
+    },
+    {
+      "name": "reduced motion direct seek",
+      "ok": true,
+      "detail": {
+        "progress": 0.5,
+        "layer": -1,
+        "touch": 0,
+        "scroll": 0.5,
+        "sound": "false"
+      }
+    },
+    {
+      "name": "reduced bounds",
+      "ok": true,
+      "detail": {
+        "rects": {
+          "#scene": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "#about": [
+            1143,
+            35,
+            88,
+            44
+          ],
+          "#next": [
+            596,
+            628,
+            87,
+            71
+          ],
+          "#sound": [
+            988,
+            35,
+            115,
+            44
+          ]
+        },
+        "issues": []
+      }
+    }
+  ],
+  "frames": {
+    "10": {
+      "width": 1440,
+      "height": 900,
+      "progress": 0.1,
+      "canvas": [
+        1440,
+        900
+      ],
+      "deviceScale": 1
+    },
+    "25": {
+      "width": 1440,
+      "height": 900,
+      "progress": 0.25,
+      "canvas": [
+        1440,
+        900
+      ],
+      "deviceScale": 1
+    },
+    "50": {
+      "width": 1440,
+      "height": 900,
+      "progress": 0.5,
+      "canvas": [
+        1440,
+        900
+      ],
+      "deviceScale": 1
+    },
+    "75": {
+      "width": 1440,
+      "height": 900,
+      "progress": 0.75,
+      "canvas": [
+        1440,
+        900
+      ],
+      "deviceScale": 1
+    },
+    "90": {
+      "width": 1440,
+      "height": 900,
+      "progress": 0.9,
+      "canvas": [
+        1440,
+        900
+      ],
+      "deviceScale": 1
+    },
+    "100": {
+      "width": 1440,
+      "height": 900,
+      "progress": 1,
+      "canvas": [
+        1440,
+        900
+      ],
+      "deviceScale": 1
+    },
+    "startup": {
+      "width": 1440,
+      "height": 900,
+      "progress": 0,
+      "canvas": [
+        1440,
+        900
+      ],
+      "deviceScale": 1
+    },
+    "00": {
+      "width": 1440,
+      "height": 900,
+      "progress": 0,
+      "canvas": [
+        1440,
+        900
+      ],
+      "deviceScale": 1
+    },
+    "drag": {
+      "width": 1440,
+      "height": 900,
+      "progress": 0,
+      "canvas": [
+        1440,
+        900
+      ],
+      "deviceScale": 1
+    },
+    "notes": {
+      "width": 1440,
+      "height": 900,
+      "progress": 0,
+      "canvas": [
+        1440,
+        900
+      ],
+      "deviceScale": 1
+    },
+    "1920x1080": {
+      "width": 1920,
+      "height": 1080,
+      "progress": 0,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "deviceScale": 1
+    },
+    "1366x768": {
+      "width": 1366,
+      "height": 768,
+      "progress": 0,
+      "canvas": [
+        1366,
+        768
+      ],
+      "deviceScale": 1
+    },
+    "1280x720": {
+      "width": 1280,
+      "height": 720,
+      "progress": 0,
+      "canvas": [
+        1280,
+        720
+      ],
+      "deviceScale": 1
+    },
+    "1024x768": {
+      "width": 1024,
+      "height": 768,
+      "progress": 0,
+      "canvas": [
+        1024,
+        768
+      ],
+      "deviceScale": 1
+    },
+    "390x844": {
+      "width": 390,
+      "height": 844,
+      "progress": 0,
+      "canvas": [
+        741,
+        1603
+      ],
+      "deviceScale": 2
+    },
+    "touch": {
+      "width": 390,
+      "height": 844,
+      "progress": 0,
+      "canvas": [
+        741,
+        1603
+      ],
+      "deviceScale": 2
+    },
+    "390x844-50": {
+      "width": 390,
+      "height": 844,
+      "progress": 0.5,
+      "canvas": [
+        741,
+        1603
+      ],
+      "deviceScale": 2
+    },
+    "390x844-100": {
+      "width": 390,
+      "height": 844,
+      "progress": 1,
+      "canvas": [
+        741,
+        1603
+      ],
+      "deviceScale": 2
+    },
+    "360x800": {
+      "width": 360,
+      "height": 800,
+      "progress": 0,
+      "canvas": [
+        684,
+        1520
+      ],
+      "deviceScale": 2
+    },
+    "360x800-50": {
+      "width": 360,
+      "height": 800,
+      "progress": 0.5,
+      "canvas": [
+        684,
+        1520
+      ],
+      "deviceScale": 2
+    },
+    "360x800-100": {
+      "width": 360,
+      "height": 800,
+      "progress": 1,
+      "canvas": [
+        684,
+        1520
+      ],
+      "deviceScale": 2
+    },
+    "320x568": {
+      "width": 320,
+      "height": 568,
+      "progress": 0,
+      "canvas": [
+        608,
+        1079
+      ],
+      "deviceScale": 2
+    },
+    "notes-mobile": {
+      "width": 320,
+      "height": 568,
+      "progress": 0,
+      "canvas": [
+        608,
+        1079
+      ],
+      "deviceScale": 2
+    },
+    "320x568-50": {
+      "width": 320,
+      "height": 568,
+      "progress": 0.5,
+      "canvas": [
+        608,
+        1079
+      ],
+      "deviceScale": 2
+    },
+    "320x568-100": {
+      "width": 320,
+      "height": 568,
+      "progress": 1,
+      "canvas": [
+        608,
+        1079
+      ],
+      "deviceScale": 2
+    },
+    "reduced": {
+      "width": 1280,
+      "height": 720,
+      "progress": 0.5,
+      "canvas": [
+        1280,
+        720
+      ],
+      "deviceScale": 1
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "audio": [
+    [
+      "contextCreated",
+      "running",
+      48000
+    ],
+    [
+      "contextChanged",
+      "suspended",
+      48000
+    ]
+  ],
+  "chrome": "159.0.8154.112",
+  "firstCaptureDuringLoading": true,
+  "end": "2026-12-19T20:36:21.026Z"
+}
